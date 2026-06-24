@@ -1,0 +1,3425 @@
+/* ==========================================================================
+   InsightVex Typography System
+   - Body/UI: Inter (with tabular numerals for data)
+   - Code/SQL: JetBrains Mono
+   ========================================================================== */
+
+:root {
+  /* Font Families */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; /* Inter character variants for better readability */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure all Ant Design components use Inter font */
+.ant-layout,
+.ant-layout-sider,
+.ant-layout-header,
+.ant-layout-content,
+.ant-menu,
+.ant-btn,
+.ant-input,
+.ant-select,
+.ant-table,
+.ant-card,
+.ant-modal,
+.ant-drawer,
+.ant-form,
+.ant-dropdown,
+.ant-breadcrumb,
+.ant-tabs,
+.ant-tag,
+.ant-badge,
+.ant-tooltip,
+.ant-popover {
+  font-family: var(--font-sans);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Tabular Numerals - For data tables and numbers that need vertical alignment
+   ========================================================================== */
+
+/* Apply tabular numerals to all Ant Design tables */
+.ant-table-cell,
+.ant-statistic-content-value,
+.ant-descriptions-item-content,
+.data-numeric,
+.tabular-nums {
+  font-feature-settings: 'tnum', 'cv02', 'cv03', 'cv04', 'cv11';
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numeric data class - use on any element displaying numbers */
+.data-numeric {
+  font-family: var(--font-sans);
+  font-feature-settings: 'tnum', 'cv02', 'cv03', 'cv04', 'cv11';
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Code & SQL Display - JetBrains Mono
+   ========================================================================== */
+
+/* Code blocks and inline code */
+code,
+pre,
+.code-block,
+.sql-display,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-feature-settings: 'liga' 0; /* Disable ligatures for code readability */
+}
+
+/* SQL query display styling */
+.sql-display {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+}
+
+[data-theme='dark'] .sql-display {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* ==========================================================================
+   Typography Hierarchy
+   ========================================================================== */
+
+/* Headers - Medium to Bold weight */
+h1, h2, h3, h4, h5, h6,
+.ant-typography h1,
+.ant-typography h2,
+.ant-typography h3,
+.ant-typography h4,
+.ant-typography h5 {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Card titles */
+.ant-card-head-title {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Table headers */
+.ant-table-thead > tr > th {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Buttons */
+.ant-btn {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Labels */
+.ant-form-item-label > label {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ==========================================================================
+   Sidebar Menu - Parent/Submenu titles should be larger and bold
+   ========================================================================== */
+
+/* Parent menu items (submenu titles) - larger and bold */
+.ant-menu-submenu > .ant-menu-submenu-title {
+  font-size: 15px !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+/* Child menu items - normal size and weight */
+.ant-menu-submenu .ant-menu-item {
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+}
+
+/* Top-level menu items without children - match parent style */
+.ant-menu > .ant-menu-item {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Markdown Content Styling */
+.markdown-content {
+  line-height: 1.8;
+  color: inherit;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  color: inherit;
+}
+
+.markdown-content h1:first-child,
+.markdown-content h2:first-child,
+.markdown-content h3:first-child,
+.markdown-content h4:first-child,
+.markdown-content h5:first-child,
+.markdown-content h6:first-child {
+  margin-top: 0;
+}
+
+.markdown-content h1 { font-size: 2em; }
+.markdown-content h2 { font-size: 1.5em; }
+.markdown-content h3 { font-size: 1.25em; }
+.markdown-content h4 { font-size: 1.1em; }
+.markdown-content h5 { font-size: 1em; }
+.markdown-content h6 { font-size: 0.9em; }
+
+.markdown-content p {
+  margin-bottom: 1em;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content strong {
+  font-weight: 600;
+  color: inherit;
+}
+
+.markdown-content em {
+  font-style: italic;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin-bottom: 1em;
+  padding-left: 2em;
+}
+
+.markdown-content ul {
+  list-style-type: disc;
+}
+
+.markdown-content ol {
+  list-style-type: decimal;
+}
+
+.markdown-content li {
+  margin-bottom: 0.5em;
+}
+
+.markdown-content li p {
+  margin-bottom: 0.5em;
+}
+
+.markdown-content a {
+  color: #1677ff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.markdown-content a:hover {
+  color: #4096ff;
+  text-decoration: underline;
+}
+
+.markdown-content code {
+  background-color: rgba(150, 150, 150, 0.1);
+  border-radius: 3px;
+  padding: 0.2em 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: #c41d7f;
+}
+
+.markdown-content pre {
+  background-color: rgba(150, 150, 150, 0.1);
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+.markdown-content pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #d9d9d9;
+  padding-left: 1em;
+  margin-left: 0;
+  margin-bottom: 1em;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1em;
+}
+
+.markdown-content table th,
+.markdown-content table td {
+  border: 1px solid #d9d9d9;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.markdown-content table th {
+  background-color: rgba(0, 0, 0, 0.02);
+  font-weight: 600;
+}
+
+.markdown-content hr {
+  border: none;
+  border-top: 1px solid #d9d9d9;
+  margin: 1.5em 0;
+}
+
+.markdown-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Dark mode support */
+/* Note: Base colors use inherit, so they pick up from parent inline styles */
+
+[data-theme='dark'] .markdown-content code {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ff85c0;
+}
+
+[data-theme='dark'] .markdown-content pre {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .markdown-content blockquote {
+  border-left-color: #434343;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme='dark'] .markdown-content table th,
+[data-theme='dark'] .markdown-content table td {
+  border-color: #434343;
+}
+
+[data-theme='dark'] .markdown-content table th {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .markdown-content hr {
+  border-top-color: #434343;
+}
+
+/* ==========================================================================
+   Professional SaaS UI Enhancements
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Enhanced Stat Cards with Gradients
+   -------------------------------------------------------------------------- */
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px !important;
+  border: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 16px 16px 0 0;
+}
+
+.stat-card-blue::before {
+  background: linear-gradient(90deg, #1890ff, #69c0ff);
+}
+
+.stat-card-green::before {
+  background: linear-gradient(90deg, #52c41a, #95de64);
+}
+
+.stat-card-orange::before {
+  background: linear-gradient(90deg, #faad14, #ffc53d);
+}
+
+.stat-card-purple::before {
+  background: linear-gradient(90deg, #722ed1, #b37feb);
+}
+
+.stat-card .ant-statistic-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.45);
+  margin-bottom: 8px;
+}
+
+.stat-card .ant-statistic-content {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.stat-card .stat-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 40px;
+  opacity: 0.1;
+}
+
+.stat-card .stat-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .stat-card .ant-statistic-title {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme='dark'] .stat-card .stat-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   2. Enhanced Table Styling
+   -------------------------------------------------------------------------- */
+
+.pro-table .ant-table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pro-table .ant-table-thead > tr > th {
+  background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(0, 0, 0, 0.65);
+  border-bottom: 2px solid #f0f0f0;
+  padding: 14px 16px;
+}
+
+.pro-table .ant-table-tbody > tr > td {
+  padding: 14px 16px;
+  transition: background 0.2s;
+}
+
+/* Zebra striping */
+.pro-table .ant-table-tbody > tr:nth-child(even) > td {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.pro-table .ant-table-tbody > tr:hover > td {
+  background: rgba(24, 144, 255, 0.04) !important;
+}
+
+/* Row selection highlight */
+.pro-table .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: rgba(24, 144, 255, 0.08) !important;
+}
+
+/* Dark mode table */
+[data-theme='dark'] .pro-table .ant-table-thead > tr > th {
+  background: linear-gradient(180deg, #1f1f1f 0%, #141414 100%);
+  color: rgba(255, 255, 255, 0.65);
+  border-bottom-color: #303030;
+}
+
+[data-theme='dark'] .pro-table .ant-table-tbody > tr:nth-child(even) > td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme='dark'] .pro-table .ant-table-tbody > tr:hover > td {
+  background: rgba(24, 144, 255, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Enhanced Status Badges
+   -------------------------------------------------------------------------- */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.status-badge-active {
+  background: linear-gradient(135deg, rgba(82, 196, 26, 0.1) 0%, rgba(82, 196, 26, 0.05) 100%);
+  color: #52c41a;
+  border: 1px solid rgba(82, 196, 26, 0.2);
+}
+
+.status-badge-active::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #52c41a;
+  animation: pulse 2s infinite;
+}
+
+.status-badge-disabled {
+  background: linear-gradient(135deg, rgba(255, 77, 79, 0.1) 0%, rgba(255, 77, 79, 0.05) 100%);
+  color: #ff4d4f;
+  border: 1px solid rgba(255, 77, 79, 0.2);
+}
+
+.status-badge-disabled::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff4d4f;
+}
+
+.status-badge-pending {
+  background: linear-gradient(135deg, rgba(250, 173, 20, 0.1) 0%, rgba(250, 173, 20, 0.05) 100%);
+  color: #faad14;
+  border: 1px solid rgba(250, 173, 20, 0.2);
+}
+
+.status-badge-pending::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #faad14;
+  animation: pulse 2s infinite;
+}
+
+.status-badge-info {
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, rgba(24, 144, 255, 0.05) 100%);
+  color: #1890ff;
+  border: 1px solid rgba(24, 144, 255, 0.2);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* --------------------------------------------------------------------------
+   4. Enhanced Header Styling
+   -------------------------------------------------------------------------- */
+
+.pro-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.pro-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pro-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pro-header-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.pro-header-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: #1890ff;
+}
+
+.pro-header-divider {
+  width: 1px;
+  height: 24px;
+  background: #f0f0f0;
+  margin: 0 8px;
+}
+
+.pro-header-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pro-header-user:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.pro-header-user-name {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-theme='dark'] .pro-header {
+  background: #141414;
+  border-bottom-color: #303030;
+}
+
+[data-theme='dark'] .pro-header-item {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme='dark'] .pro-header-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .pro-header-divider {
+  background: #303030;
+}
+
+[data-theme='dark'] .pro-header-user:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .pro-header-user-name {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   5. Quick Action Cards (Dashboard)
+   -------------------------------------------------------------------------- */
+
+.quick-action-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px !important;
+  border: none !important;
+  height: 120px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-action-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.2);
+}
+
+.quick-action-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.quick-action-card-purple {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.quick-action-card-pink {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.quick-action-card-blue {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.quick-action-card-orange {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* --------------------------------------------------------------------------
+   6. Card Improvements
+   -------------------------------------------------------------------------- */
+
+.ant-card {
+  border-radius: 12px;
+}
+
+.ant-card-bordered {
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] .ant-card-bordered {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   7. Page Header Improvements
+   -------------------------------------------------------------------------- */
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+  margin: 0 0 4px 0;
+}
+
+.page-header-subtitle {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .page-header-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .page-header-subtitle {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   8. Button Improvements
+   -------------------------------------------------------------------------- */
+
+.ant-btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ant-btn-primary {
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.35);
+}
+
+.ant-btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   9. Input & Form Improvements
+   -------------------------------------------------------------------------- */
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  border-radius: 8px !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   10. Sidebar Improvements
+   -------------------------------------------------------------------------- */
+
+.ant-layout-sider {
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Ensure sidebar menu uses the same font as content */
+.ant-layout-sider .ant-menu {
+  font-family: var(--font-sans);
+}
+
+.ant-menu-item,
+.ant-menu-submenu-title {
+  border-radius: 8px !important;
+  margin: 4px 8px !important;
+  font-family: var(--font-sans);
+}
+
+.ant-menu-item-selected {
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   11. Breadcrumb Improvements
+   -------------------------------------------------------------------------- */
+
+.ant-breadcrumb {
+  padding: 12px 0;
+}
+
+.ant-breadcrumb-link {
+  transition: color 0.2s;
+}
+
+.ant-breadcrumb-link:hover {
+  color: #1890ff;
+}
+
+/* --------------------------------------------------------------------------
+   12. Modal Improvements
+   -------------------------------------------------------------------------- */
+
+.ant-modal-content {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ant-modal-header {
+  border-radius: 16px 16px 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   13. Tag Improvements (Roles)
+   -------------------------------------------------------------------------- */
+
+.role-tag {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 2px 10px;
+}
+
+/* --------------------------------------------------------------------------
+   14. Pagination Improvements
+   -------------------------------------------------------------------------- */
+
+.ant-pagination-item {
+  border-radius: 8px;
+}
+
+.ant-pagination-item-active {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   B2B SaaS Pro-Level Enhancements (Phase 2)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   15. Analytics Page Stat Cards
+   -------------------------------------------------------------------------- */
+
+.analytics-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px !important;
+  border: none !important;
+  background: #fff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.analytics-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-stat-card .ant-statistic-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.45);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.analytics-stat-card .ant-statistic-content {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .analytics-stat-card {
+  background: #1f1f1f;
+}
+
+[data-theme='dark'] .analytics-stat-card .ant-statistic-title {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   16. Enhanced Workflow Cards
+   -------------------------------------------------------------------------- */
+
+.workflow-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  background: #fff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.workflow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+  border-color: rgba(24, 144, 255, 0.3) !important;
+}
+
+.workflow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #1890ff, #69c0ff);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.workflow-card:hover::before {
+  opacity: 1;
+}
+
+.workflow-card .workflow-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, rgba(24, 144, 255, 0.05) 100%);
+  color: #1890ff;
+  font-size: 24px;
+  transition: all 0.3s;
+}
+
+.workflow-card:hover .workflow-icon {
+  background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.workflow-card .workflow-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+  margin-bottom: 4px;
+}
+
+.workflow-card .workflow-description {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.45);
+  line-height: 1.5;
+}
+
+.workflow-card .workflow-meta {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workflow-card .workflow-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  margin-top: 16px;
+}
+
+.workflow-card .workflow-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.workflow-card .workflow-status-active {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+}
+
+.workflow-card .workflow-status-inactive {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .workflow-card {
+  background: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme='dark'] .workflow-card:hover {
+  border-color: rgba(24, 144, 255, 0.4) !important;
+}
+
+[data-theme='dark'] .workflow-card .workflow-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .workflow-card .workflow-description {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme='dark'] .workflow-card .workflow-meta {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme='dark'] .workflow-card .workflow-actions {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   17. Enhanced Chart Containers
+   -------------------------------------------------------------------------- */
+
+.chart-card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s;
+}
+
+.chart-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.chart-card .ant-card-head {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 16px 24px;
+}
+
+.chart-card .ant-card-head-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chart-card .ant-card-body {
+  padding: 20px 24px 24px;
+}
+
+[data-theme='dark'] .chart-card {
+  background: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+[data-theme='dark'] .chart-card .ant-card-head {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   18. Enhanced Empty States
+   -------------------------------------------------------------------------- */
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 64px;
+  color: rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+}
+
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.65);
+  margin-bottom: 8px;
+}
+
+.empty-state-description {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+  max-width: 360px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+
+.ant-empty-description {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}
+
+.ant-empty-image {
+  margin-bottom: 16px;
+}
+
+[data-theme='dark'] .empty-state-icon {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme='dark'] .empty-state-title {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme='dark'] .empty-state-description {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme='dark'] .ant-empty-description {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   19. Micro-interactions & Animations
+   -------------------------------------------------------------------------- */
+
+/* Smooth fade-in for page content */
+.page-content-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-content-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* Skeleton loading pulse */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+}
+
+.ant-skeleton-content .ant-skeleton-title,
+.ant-skeleton-content .ant-skeleton-paragraph > li {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* Button ripple effect on click */
+.ant-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+}
+
+.ant-btn:active::after {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+/* Card hover lift effect */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+}
+
+/* Subtle scale on click */
+.click-scale {
+  transition: transform 0.1s;
+}
+
+.click-scale:active {
+  transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   20. Header Enhancements (Visual Divider Fix)
+   -------------------------------------------------------------------------- */
+
+.pro-header-divider {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.12) 20%, rgba(0, 0, 0, 0.12) 80%, transparent 100%);
+  margin: 0 12px;
+}
+
+[data-theme='dark'] .pro-header-divider {
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0.15) 80%, transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   21. Notification Badge Enhancement
+   -------------------------------------------------------------------------- */
+
+.ant-badge-count {
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(255, 77, 79, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   22. Segmented Control Enhancement
+   -------------------------------------------------------------------------- */
+
+.ant-segmented {
+  border-radius: 10px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.ant-segmented-item {
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.ant-segmented-item-selected {
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] .ant-segmented {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   23. Data Table Row Actions
+   -------------------------------------------------------------------------- */
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+tr:hover .row-actions {
+  opacity: 1;
+}
+
+.row-actions .ant-btn-link {
+  padding: 4px 8px;
+  height: auto;
+  border-radius: 6px;
+}
+
+.row-actions .ant-btn-link:hover {
+  background: rgba(24, 144, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   24. Page Title Section Enhancement
+   -------------------------------------------------------------------------- */
+
+.page-title-section {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.page-title-section h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.page-title-section p {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+  margin: 0;
+}
+
+[data-theme='dark'] .page-title-section {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .page-title-section h2 {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .page-title-section p {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   25. Loading Spinner Enhancement
+   -------------------------------------------------------------------------- */
+
+.ant-spin-dot-item {
+  background: linear-gradient(135deg, #1890ff, #69c0ff);
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  z-index: 10;
+}
+
+[data-theme='dark'] .loading-overlay {
+  background: rgba(20, 20, 20, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   26. Tooltip Enhancement
+   -------------------------------------------------------------------------- */
+
+.ant-tooltip-inner {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   27. Dropdown Menu Enhancement
+   -------------------------------------------------------------------------- */
+
+.ant-dropdown-menu {
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.ant-dropdown-menu-item {
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.2s;
+}
+
+.ant-dropdown-menu-item:hover {
+  background: rgba(24, 144, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   28. Select Dropdown Enhancement
+   -------------------------------------------------------------------------- */
+
+.ant-select-dropdown {
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.ant-select-item {
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.ant-select-item-option-selected {
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   B2B SaaS Pro-Level Table Enhancements (Phase 3)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   29. B2B Table Container
+   -------------------------------------------------------------------------- */
+
+.b2b-table-container {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+[data-theme='dark'] .b2b-table-container {
+  background: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   30. B2B Table Toolbar
+   -------------------------------------------------------------------------- */
+
+.b2b-table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.b2b-table-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.b2b-table-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.b2b-table-search {
+  min-width: 280px;
+  max-width: 400px;
+}
+
+.b2b-table-search .ant-input-affix-wrapper {
+  border-radius: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.2s;
+}
+
+.b2b-table-search .ant-input-affix-wrapper:hover {
+  border-color: rgba(24, 144, 255, 0.3);
+}
+
+.b2b-table-search .ant-input-affix-wrapper:focus,
+.b2b-table-search .ant-input-affix-wrapper-focused {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+}
+
+[data-theme='dark'] .b2b-table-toolbar {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .b2b-table-search .ant-input-affix-wrapper {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   31. B2B Table Stats Bar
+   -------------------------------------------------------------------------- */
+
+.b2b-table-stats {
+  display: flex;
+  gap: 24px;
+  padding: 16px 24px;
+  background: rgba(0, 0, 0, 0.01);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.b2b-table-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.b2b-table-stat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.b2b-table-stat-icon.blue {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+}
+
+.b2b-table-stat-icon.green {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+}
+
+.b2b-table-stat-icon.orange {
+  background: rgba(250, 173, 20, 0.1);
+  color: #faad14;
+}
+
+.b2b-table-stat-icon.red {
+  background: rgba(255, 77, 79, 0.1);
+  color: #ff4d4f;
+}
+
+.b2b-table-stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.b2b-table-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.85);
+  line-height: 1.2;
+}
+
+.b2b-table-stat-label {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'] .b2b-table-stats {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .b2b-table-stat-value {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .b2b-table-stat-label {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   32. B2B Enhanced Table Styling
+   -------------------------------------------------------------------------- */
+
+.b2b-table .ant-table {
+  background: transparent;
+}
+
+.b2b-table .ant-table-thead > tr > th {
+  background: rgba(0, 0, 0, 0.02);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 14px 16px;
+}
+
+.b2b-table .ant-table-thead > tr > th:first-child {
+  padding-left: 24px;
+}
+
+.b2b-table .ant-table-thead > tr > th:last-child {
+  padding-right: 24px;
+}
+
+.b2b-table .ant-table-tbody > tr > td {
+  padding: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  transition: background 0.15s;
+}
+
+.b2b-table .ant-table-tbody > tr > td:first-child {
+  padding-left: 24px;
+}
+
+.b2b-table .ant-table-tbody > tr > td:last-child {
+  padding-right: 24px;
+}
+
+/* Zebra striping */
+.b2b-table .ant-table-tbody > tr:nth-child(even) > td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+/* Hover state */
+.b2b-table .ant-table-tbody > tr:hover > td {
+  background: rgba(24, 144, 255, 0.04) !important;
+}
+
+/* Selected row */
+.b2b-table .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: rgba(24, 144, 255, 0.08) !important;
+}
+
+[data-theme='dark'] .b2b-table .ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.55);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .b2b-table .ant-table-tbody > tr > td {
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .b2b-table .ant-table-tbody > tr:nth-child(even) > td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme='dark'] .b2b-table .ant-table-tbody > tr:hover > td {
+  background: rgba(24, 144, 255, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   33. User Avatar with Initials
+   -------------------------------------------------------------------------- */
+
+.user-avatar-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.user-avatar.blue { background: linear-gradient(135deg, #1890ff, #69c0ff); }
+.user-avatar.green { background: linear-gradient(135deg, #52c41a, #95de64); }
+.user-avatar.purple { background: linear-gradient(135deg, #722ed1, #b37feb); }
+.user-avatar.orange { background: linear-gradient(135deg, #fa8c16, #ffc069); }
+.user-avatar.cyan { background: linear-gradient(135deg, #13c2c2, #5cdbd3); }
+.user-avatar.magenta { background: linear-gradient(135deg, #eb2f96, #ff85c0); }
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.user-email {
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-name {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+  line-height: 1.4;
+}
+
+[data-theme='dark'] .user-email {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .user-name {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   34. Table Action Buttons
+   -------------------------------------------------------------------------- */
+
+.table-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+tr:hover .table-actions {
+  opacity: 1;
+}
+
+.table-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.table-action-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: #1890ff;
+}
+
+.table-action-btn.danger:hover {
+  background: rgba(255, 77, 79, 0.06);
+  color: #ff4d4f;
+}
+
+.table-action-btn.success:hover {
+  background: rgba(82, 196, 26, 0.06);
+  color: #52c41a;
+}
+
+[data-theme='dark'] .table-action-btn {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme='dark'] .table-action-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   35. Role Tags Enhanced
+   -------------------------------------------------------------------------- */
+
+.role-tag-enhanced {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(24, 144, 255, 0.08);
+  color: #1890ff;
+  border: 1px solid rgba(24, 144, 255, 0.15);
+}
+
+.role-tag-enhanced.supervisor {
+  background: rgba(114, 46, 209, 0.08);
+  color: #722ed1;
+  border-color: rgba(114, 46, 209, 0.15);
+}
+
+.role-tag-enhanced.admin {
+  background: rgba(250, 140, 22, 0.08);
+  color: #fa8c16;
+  border-color: rgba(250, 140, 22, 0.15);
+}
+
+.role-tag-enhanced.analyst {
+  background: rgba(24, 144, 255, 0.08);
+  color: #1890ff;
+  border-color: rgba(24, 144, 255, 0.15);
+}
+
+.role-tag-enhanced.viewer {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.65);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] .role-tag-enhanced.viewer {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   36. B2B Table Footer
+   -------------------------------------------------------------------------- */
+
+.b2b-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.01);
+}
+
+.b2b-table-footer-info {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.b2b-table-footer .ant-pagination {
+  margin: 0;
+}
+
+[data-theme='dark'] .b2b-table-footer {
+  border-top-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.01);
+}
+
+[data-theme='dark'] .b2b-table-footer-info {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   37. Permission Table Specific
+   -------------------------------------------------------------------------- */
+
+.permission-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.permission-icon {
+  font-size: 16px;
+}
+
+.permission-icon.granted {
+  color: #52c41a;
+}
+
+.permission-icon.denied {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .permission-icon.denied {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   38. Table Empty State Enhancement
+   -------------------------------------------------------------------------- */
+
+.b2b-table-empty {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.b2b-table-empty-icon {
+  font-size: 48px;
+  color: rgba(0, 0, 0, 0.15);
+  margin-bottom: 16px;
+}
+
+.b2b-table-empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.65);
+  margin-bottom: 8px;
+}
+
+.b2b-table-empty-description {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+[data-theme='dark'] .b2b-table-empty-icon {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme='dark'] .b2b-table-empty-title {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme='dark'] .b2b-table-empty-description {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Guidelines Metadata Table (for dark mode support)
+   -------------------------------------------------------------------------- */
+
+.guidelines-metadata-table .ant-table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.guidelines-metadata-table .ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.guidelines-metadata-table .ant-table-tbody > tr > td {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+[data-theme='dark'] .guidelines-metadata-table .ant-table {
+  background: #1f1f1f;
+}
+
+[data-theme='dark'] .guidelines-metadata-table .ant-table-thead > tr > th {
+  background: #2a2a2a !important;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: #3a3a3a;
+}
+
+[data-theme='dark'] .guidelines-metadata-table .ant-table-tbody > tr > td {
+  background: #1f1f1f;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: #3a3a3a;
+}
+
+[data-theme='dark'] .guidelines-metadata-table .ant-table-tbody > tr:hover > td {
+  background: #2a2a2a !important;
+}
+
+[data-theme='dark'] .guidelines-metadata-table .ant-table-cell {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Guideline hint item */
+.guideline-hint-item {
+  margin: 4px 0;
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 4px;
+  border-left: 3px solid #722ed1;
+}
+
+[data-theme='dark'] .guideline-hint-item {
+  background: #2a2a2a;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Guideline answer box */
+.guideline-answer-box {
+  margin: 4px 0 !important;
+  white-space: pre-wrap;
+  background: #f5f5f5;
+  padding: 8px;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow: auto;
+}
+
+[data-theme='dark'] .guideline-answer-box {
+  background: #2a2a2a !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Guideline table highlight */
+.guideline-table-highlight {
+  background-color: #e6f7ff;
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+[data-theme='dark'] .guideline-table-highlight {
+  background-color: #1a3a4a;
+  color: #69c0ff;
+}
+
+/* ==========================================================================
+   B2B Modal Enhancements (Phase 4)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   39. B2B Modal Styling
+   -------------------------------------------------------------------------- */
+
+.b2b-modal .ant-modal-content {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.b2b-modal .ant-modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+}
+
+.b2b-modal .ant-modal-body {
+  padding: 24px 28px;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.b2b-modal .ant-modal-footer {
+  padding: 16px 28px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.01);
+}
+
+[data-theme='dark'] .b2b-modal .ant-modal-content {
+  background: #1f1f1f;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'] .b2b-modal .ant-modal-header {
+  background: linear-gradient(180deg, #2a2a2a 0%, #1f1f1f 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .b2b-modal .ant-modal-footer {
+  border-top-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* --------------------------------------------------------------------------
+   40. Modal Section Groups
+   -------------------------------------------------------------------------- */
+
+.modal-section {
+  margin-bottom: 8px;
+}
+
+.modal-section:last-child {
+  margin-bottom: 0;
+}
+
+.modal-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.modal-section-header .anticon {
+  font-size: 18px;
+}
+
+[data-theme='dark'] .modal-section-header {
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   41. Modal Form Enhancements
+   -------------------------------------------------------------------------- */
+
+.b2b-modal .ant-form-item-label > label {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.b2b-modal .ant-input,
+.b2b-modal .ant-input-affix-wrapper,
+.b2b-modal .ant-select-selector,
+.b2b-modal .ant-picker,
+.b2b-modal .ant-input-number {
+  border-radius: 10px !important;
+  transition: all 0.2s;
+}
+
+.b2b-modal .ant-input:hover,
+.b2b-modal .ant-input-affix-wrapper:hover,
+.b2b-modal .ant-select-selector:hover,
+.b2b-modal .ant-picker:hover,
+.b2b-modal .ant-input-number:hover {
+  border-color: rgba(24, 144, 255, 0.4);
+}
+
+.b2b-modal .ant-input:focus,
+.b2b-modal .ant-input-affix-wrapper:focus,
+.b2b-modal .ant-input-affix-wrapper-focused {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+}
+
+[data-theme='dark'] .b2b-modal .ant-form-item-label > label {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   42. Upload Dragger Enhancement
+   -------------------------------------------------------------------------- */
+
+.b2b-modal .ant-upload-drag {
+  border-radius: 12px;
+  border: 2px dashed rgba(24, 144, 255, 0.3);
+  background: rgba(24, 144, 255, 0.02);
+  transition: all 0.3s;
+}
+
+.b2b-modal .ant-upload-drag:hover {
+  border-color: rgba(24, 144, 255, 0.5);
+  background: rgba(24, 144, 255, 0.04);
+}
+
+.b2b-modal .ant-upload-drag-hover {
+  border-color: #1890ff;
+  background: rgba(24, 144, 255, 0.06);
+}
+
+.b2b-modal .ant-upload-text {
+  font-size: 15px !important;
+  color: rgba(0, 0, 0, 0.75) !important;
+}
+
+.b2b-modal .ant-upload-hint {
+  font-size: 13px !important;
+  color: rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme='dark'] .b2b-modal .ant-upload-drag {
+  border-color: rgba(24, 144, 255, 0.25);
+  background: rgba(24, 144, 255, 0.04);
+}
+
+[data-theme='dark'] .b2b-modal .ant-upload-drag:hover {
+  border-color: rgba(24, 144, 255, 0.4);
+  background: rgba(24, 144, 255, 0.06);
+}
+
+[data-theme='dark'] .b2b-modal .ant-upload-text {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+[data-theme='dark'] .b2b-modal .ant-upload-hint {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* B2B Modal Scrollbar */
+.b2b-modal .ant-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.b2b-modal .ant-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.b2b-modal .ant-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+.b2b-modal .ant-modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .b2b-modal .ant-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-theme='dark'] .b2b-modal .ant-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+[data-theme='dark'] .b2b-modal .ant-modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.b2b-modal .ant-modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+[data-theme='dark'] .b2b-modal .ant-modal-body {
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* --------------------------------------------------------------------------
+   43. Modal Button Enhancements
+   -------------------------------------------------------------------------- */
+
+.b2b-modal .ant-btn {
+  border-radius: 10px;
+  height: 38px;
+  padding: 0 20px;
+  font-weight: 500;
+}
+
+.b2b-modal .ant-btn-primary {
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+}
+
+.b2b-modal .ant-btn-primary:hover {
+  box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   44. Form Section Box (for grouped settings like security options)
+   -------------------------------------------------------------------------- */
+
+.form-section-box {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 10px;
+}
+
+.form-section-title {
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+[data-theme='dark'] .form-section-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .form-section-title {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   45. Search Result Card (for Test Search modal)
+   -------------------------------------------------------------------------- */
+
+.search-result-card {
+  margin-bottom: 12px;
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+.search-result-card .ant-card-body {
+  padding: 16px !important;
+}
+
+[data-theme='dark'] .search-result-card {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+[data-theme='dark'] .search-result-card.ant-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Content preview box inside search results */
+.content-preview-box {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 6px;
+  max-height: 150px;
+  overflow: auto;
+}
+
+.content-preview-box .ant-typography {
+  margin: 0 !important;
+  font-size: 13px !important;
+}
+
+[data-theme='dark'] .content-preview-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme='dark'] .content-preview-box .ant-typography {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme='dark'] .content-preview-box .ant-typography-expand {
+  color: #1890ff !important;
+}
+
+/* ==========================================================================
+   Chat Interface Animations (Phase 5)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   46. Message Animations
+   -------------------------------------------------------------------------- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Typing cursor animation */
+.typing-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   47. Chat Session List Styles
+   -------------------------------------------------------------------------- */
+
+.chat-session-item {
+  transition: all 0.2s ease;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.chat-session-item:hover {
+  transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   48. Chat Input Enhancements
+   -------------------------------------------------------------------------- */
+
+.chat-input-container {
+  transition: all 0.2s ease;
+}
+
+.chat-quick-prompt-tag {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-quick-prompt-tag:hover {
+  transform: scale(1.02);
+  border-color: #1890ff !important;
+  color: #1890ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   49. Suggested Prompts Hover Effect
+   -------------------------------------------------------------------------- */
+
+.hover-tag:hover {
+  border-color: #1890ff !important;
+  color: #1890ff !important;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   50. Message Bubble Enhancements
+   -------------------------------------------------------------------------- */
+
+.message-bubble-user {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.message-bubble-assistant {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+/* Code block header */
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   51. Thinking Indicator Styles
+   -------------------------------------------------------------------------- */
+
+.thinking-dots span {
+  display: inline-block;
+}
+
+.thinking-step {
+  transition: opacity 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   52. Chat Message Actions
+   -------------------------------------------------------------------------- */
+
+.message-actions {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.message-container:hover .message-actions {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   53. Chat Empty State
+   -------------------------------------------------------------------------- */
+
+.chat-empty-state {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.chat-empty-icon {
+  animation: bounce 2s infinite;
+}
+
+/* ==========================================================================
+   AI Chat 3-Column Layout (Phase P0)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   54. Chat Page Container - 3-Column Layout
+   -------------------------------------------------------------------------- */
+
+.chat-page-container {
+  display: flex;
+  height: calc(100vh - 200px);
+  gap: 16px;
+  min-height: 500px;
+}
+
+/* Session Sidebar - Fixed 280px */
+.chat-session-sidebar {
+  width: 280px;
+  min-width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] .chat-session-sidebar {
+  background: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Chat Main Area - Flex grow */
+.chat-main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] .chat-main-area {
+  background: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   55. Insights Panel - Fixed 360px, Collapsible
+   -------------------------------------------------------------------------- */
+
+.chat-insights-panel {
+  width: 360px;
+  min-width: 360px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chat-insights-panel.collapsed {
+  width: 52px;
+  min-width: 52px;
+}
+
+[data-theme='dark'] .chat-insights-panel {
+  background: #1f1f1f;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Insights Panel Header */
+.chat-insights-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  background: linear-gradient(180deg, rgba(250, 173, 20, 0.04) 0%, transparent 100%);
+}
+
+.chat-insights-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.chat-insights-header-title .anticon {
+  color: #faad14;
+  font-size: 18px;
+}
+
+[data-theme='dark'] .chat-insights-header {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(250, 173, 20, 0.08) 0%, transparent 100%);
+}
+
+[data-theme='dark'] .chat-insights-header-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Insights Panel Collapsed State */
+.chat-insights-panel.collapsed .chat-insights-header {
+  flex-direction: column;
+  padding: 12px 8px;
+  gap: 12px;
+}
+
+.chat-insights-panel.collapsed .chat-insights-header-title span {
+  display: none;
+}
+
+/* Insights Panel Content */
+.chat-insights-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Fix text overflow in insights panel - Comprehensive fix for Ant Design
+   The key is to set explicit widths and min-width:0 at every level
+   ========================================================================== */
+
+/* Container level - ensure the wrapper div doesn't overflow */
+.chat-insights-content > div {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Card level */
+.chat-insights-content .ant-card {
+  overflow: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.chat-insights-content .ant-card-body {
+  overflow: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* List level */
+.chat-insights-content .ant-list {
+  overflow: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* List item level - CRITICAL: This is where Ant Design CSS-in-JS often causes issues */
+.chat-insights-content .ant-list-item {
+  overflow: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+}
+
+/* Force the list item content wrapper to respect boundaries */
+.chat-insights-content .ant-list-item > * {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Custom insight item layout - with explicit width constraints */
+.insight-item-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  flex-wrap: nowrap !important;
+}
+
+.insight-item-content {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 80px) !important; /* Leave space for avatar (32px) + button (32px) + gaps */
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.insight-item-title-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  flex-wrap: nowrap !important;
+}
+
+.insight-item-title {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 60px) !important; /* Leave space for tag */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  display: block !important;
+}
+
+.insight-item-description {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Legacy support for ant-list-item-meta if used elsewhere */
+.chat-insights-content .ant-list-item-meta {
+  overflow: hidden !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 1 1 0% !important;
+}
+
+.chat-insights-content .ant-list-item-meta-content {
+  overflow: hidden !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.chat-insights-content .ant-list-item-meta-title {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 100% !important;
+}
+
+.chat-insights-content .ant-list-item-meta-description {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 100% !important;
+}
+
+/* Collapsed sidebar icons */
+.chat-insights-collapsed-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+}
+
+.chat-insights-collapsed-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(0, 0, 0, 0.45);
+  background: transparent;
+}
+
+.chat-insights-collapsed-icon:hover {
+  background: rgba(24, 144, 255, 0.08);
+  color: #1890ff;
+}
+
+.chat-insights-collapsed-icon.active {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+}
+
+[data-theme='dark'] .chat-insights-collapsed-icon {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme='dark'] .chat-insights-collapsed-icon:hover {
+  background: rgba(24, 144, 255, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   56. Chat Header Styles
+   -------------------------------------------------------------------------- */
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+  min-height: 64px;
+}
+
+.chat-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-header-title .anticon {
+  color: #1890ff;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.chat-header-title-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .chat-header {
+  background: linear-gradient(180deg, #2a2a2a 0%, #1f1f1f 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .chat-header-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   57. Chat Messages Area
+   -------------------------------------------------------------------------- */
+
+.chat-messages-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.01) 0%, rgba(0, 0, 0, 0.02) 100%);
+}
+
+[data-theme='dark'] .chat-messages-area {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+/* Chat Scrollbar Styles - Light Theme */
+.chat-messages-area::-webkit-scrollbar,
+.chat-session-list::-webkit-scrollbar,
+.chat-insights-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages-area::-webkit-scrollbar-track,
+.chat-session-list::-webkit-scrollbar-track,
+.chat-insights-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages-area::-webkit-scrollbar-thumb,
+.chat-session-list::-webkit-scrollbar-thumb,
+.chat-insights-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.chat-messages-area::-webkit-scrollbar-thumb:hover,
+.chat-session-list::-webkit-scrollbar-thumb:hover,
+.chat-insights-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Chat Scrollbar Styles - Dark Theme */
+[data-theme='dark'] .chat-messages-area::-webkit-scrollbar-track,
+[data-theme='dark'] .chat-session-list::-webkit-scrollbar-track,
+[data-theme='dark'] .chat-insights-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-theme='dark'] .chat-messages-area::-webkit-scrollbar-thumb,
+[data-theme='dark'] .chat-session-list::-webkit-scrollbar-thumb,
+[data-theme='dark'] .chat-insights-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+[data-theme='dark'] .chat-messages-area::-webkit-scrollbar-thumb:hover,
+[data-theme='dark'] .chat-session-list::-webkit-scrollbar-thumb:hover,
+[data-theme='dark'] .chat-insights-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Firefox scrollbar support */
+.chat-messages-area,
+.chat-session-list,
+.chat-insights-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+[data-theme='dark'] .chat-messages-area,
+[data-theme='dark'] .chat-session-list,
+[data-theme='dark'] .chat-insights-content {
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* --------------------------------------------------------------------------
+   58. Chat Input Area
+   -------------------------------------------------------------------------- */
+
+.chat-input-area {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  background: #fff;
+}
+
+[data-theme='dark'] .chat-input-area {
+  background: #1f1f1f;
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   59. Session Sidebar Header
+   -------------------------------------------------------------------------- */
+
+.chat-session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.chat-session-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.chat-session-header-title .anticon {
+  color: #1890ff;
+}
+
+[data-theme='dark'] .chat-session-header {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .chat-session-header-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Session Header Actions */
+.chat-session-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Collapsed Session Sidebar */
+.chat-session-sidebar.collapsed {
+  width: 52px;
+  min-width: 52px;
+}
+
+.chat-session-sidebar.collapsed .chat-session-header {
+  flex-direction: column;
+  padding: 12px 8px;
+  gap: 12px;
+}
+
+.chat-session-sidebar.collapsed .chat-session-header-title span {
+  display: none;
+}
+
+.chat-session-sidebar.collapsed .chat-session-header-actions {
+  flex-direction: column;
+}
+
+/* Collapsed Session Sidebar Icons */
+.chat-session-collapsed-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  gap: 8px;
+}
+
+.chat-session-collapsed-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.chat-session-collapsed-icon:hover {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+}
+
+[data-theme='dark'] .chat-session-collapsed-icon {
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .chat-session-collapsed-icon:hover {
+  background: rgba(24, 144, 255, 0.2);
+  color: #40a9ff;
+}
+
+/* Session List Container */
+.chat-session-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   60. Responsive Behavior
+   -------------------------------------------------------------------------- */
+
+/* Large screens (1400px+): Full 3-column layout */
+@media (min-width: 1400px) {
+  .chat-page-container {
+    gap: 20px;
+  }
+
+  .chat-insights-panel {
+    width: 380px;
+    min-width: 380px;
+  }
+}
+
+/* Medium screens (1200px - 1400px): Slightly smaller insights panel */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .chat-insights-panel {
+    width: 340px;
+    min-width: 340px;
+  }
+}
+
+/* Smaller screens (<1200px): Auto-collapse insights panel */
+@media (max-width: 1199px) {
+  .chat-insights-panel {
+    width: 52px;
+    min-width: 52px;
+  }
+
+  .chat-insights-panel .chat-insights-content {
+    display: none;
+  }
+
+  .chat-insights-panel .chat-insights-header-title span {
+    display: none;
+  }
+
+  .chat-insights-panel .chat-insights-collapsed-icons {
+    display: flex;
+  }
+}
+
+/* Very small screens (<900px): Hide insights panel entirely */
+@media (max-width: 899px) {
+  .chat-insights-panel {
+    display: none;
+  }
+
+  .chat-session-sidebar {
+    width: 240px;
+    min-width: 240px;
+  }
+}
+
+/* Mobile (<768px): Stack layout */
+@media (max-width: 767px) {
+  .chat-page-container {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 200px);
+  }
+
+  .chat-session-sidebar {
+    width: 100%;
+    min-width: 100%;
+    max-height: 200px;
+  }
+
+  .chat-main-area {
+    flex: 1;
+    min-height: 400px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   61. Quick Actions Section (Inside Insights Panel)
+   -------------------------------------------------------------------------- */
+
+.chat-quick-actions {
+  padding: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.chat-quick-actions-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.chat-quick-actions-title .anticon {
+  color: #faad14;
+}
+
+[data-theme='dark'] .chat-quick-actions {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .chat-quick-actions-title {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Quick Action Buttons */
+.chat-quick-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.chat-quick-action-btn:hover {
+  background: rgba(24, 144, 255, 0.06);
+  border-color: rgba(24, 144, 255, 0.3);
+  color: #1890ff;
+}
+
+.chat-quick-action-btn .anticon {
+  font-size: 14px;
+}
+
+[data-theme='dark'] .chat-quick-action-btn {
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .chat-quick-action-btn:hover {
+  background: rgba(24, 144, 255, 0.12);
+  border-color: rgba(24, 144, 255, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   62. Suggested Follow-ups Section
+   -------------------------------------------------------------------------- */
+
+.chat-suggestions {
+  padding: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.chat-suggestions-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.chat-suggestions-title .anticon {
+  color: #52c41a;
+}
+
+[data-theme='dark'] .chat-suggestions {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .chat-suggestions-title {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Suggestion Item */
+.chat-suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chat-suggestion-item:last-child {
+  margin-bottom: 0;
+}
+
+.chat-suggestion-item:hover {
+  background: rgba(24, 144, 255, 0.04);
+  border-color: rgba(24, 144, 255, 0.2);
+  transform: translateX(4px);
+}
+
+.chat-suggestion-item .anticon {
+  color: #1890ff;
+  font-size: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.chat-suggestion-text {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.75);
+  line-height: 1.5;
+}
+
+[data-theme='dark'] .chat-suggestion-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] .chat-suggestion-item:hover {
+  background: rgba(24, 144, 255, 0.08);
+  border-color: rgba(24, 144, 255, 0.3);
+}
+
+[data-theme='dark'] .chat-suggestion-text {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   63. Active Insights Card (Inside Insights Panel)
+   -------------------------------------------------------------------------- */
+
+.chat-active-insights {
+  padding: 16px;
+}
+
+.chat-active-insights-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.chat-active-insights-title-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chat-active-insights-title-text .anticon {
+  color: #ff4d4f;
+}
+
+[data-theme='dark'] .chat-active-insights-title-text {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Insight Card */
+.chat-insight-card {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-insight-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+}
+
+.chat-insight-card.severity-critical::before {
+  background: linear-gradient(180deg, #ff4d4f, #ff7875);
+}
+
+.chat-insight-card.severity-high::before {
+  background: linear-gradient(180deg, #fa8c16, #ffc069);
+}
+
+.chat-insight-card.severity-medium::before {
+  background: linear-gradient(180deg, #faad14, #ffd666);
+}
+
+.chat-insight-card.severity-low::before {
+  background: linear-gradient(180deg, #52c41a, #95de64);
+}
+
+.chat-insight-card:hover {
+  border-color: rgba(24, 144, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.chat-insight-card:last-child {
+  margin-bottom: 0;
+}
+
+.chat-insight-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.chat-insight-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  margin-right: 8px;
+}
+
+.chat-insight-card-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.chat-insight-card-badge.critical {
+  background: rgba(255, 77, 79, 0.1);
+  color: #ff4d4f;
+}
+
+.chat-insight-card-badge.high {
+  background: rgba(250, 140, 22, 0.1);
+  color: #fa8c16;
+}
+
+.chat-insight-card-badge.medium {
+  background: rgba(250, 173, 20, 0.1);
+  color: #faad14;
+}
+
+.chat-insight-card-badge.low {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+}
+
+.chat-insight-card-description {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.55);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chat-insight-card-time {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.35);
+  margin-top: 8px;
+}
+
+[data-theme='dark'] .chat-insight-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .chat-insight-card:hover {
+  border-color: rgba(24, 144, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme='dark'] .chat-insight-card-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .chat-insight-card-description {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='dark'] .chat-insight-card-time {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   64. Privacy Badge (Chat Header)
+   -------------------------------------------------------------------------- */
+
+.chat-privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.chat-privacy-badge.zero-data {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+  border: 1px solid rgba(82, 196, 26, 0.2);
+}
+
+.chat-privacy-badge.summary-only {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+  border: 1px solid rgba(24, 144, 255, 0.2);
+}
+
+.chat-privacy-badge.full-ai {
+  background: rgba(250, 173, 20, 0.1);
+  color: #fa8c16;
+  border: 1px solid rgba(250, 173, 20, 0.2);
+}
+
+.chat-privacy-badge .anticon {
+  font-size: 12px;
+}
+
+/* Phase 1 tutor image-gen — shimmer for image_pending placeholder.
+ * Sweeps a soft highlight across a grey 16:9 box while Vertex generates. */
+@keyframes tutor-img-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* WebChat v2 — generic fade-in used by TypingIndicator and other
+ * transient surfaces. Kept short (160ms) so it doesn't compete with
+ * the chat scroll. */
+@keyframes webchat-v2-fade-in {
+  0%   { opacity: 0; transform: translateY(2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* WebChat v2 — listening waveform animation. Bars scale on the Y axis
+ * so we transform instead of mutating height (GPU-accelerated, no
+ * layout thrash). 25 bars + .25s phase offset per bar gives the
+ * left-to-right wave shown in Figma. */
+@keyframes webchat-v2-wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}
+
+/* WebChat v2 — voice mode "analyzing" loading ring. */
+@keyframes webchat-v2-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

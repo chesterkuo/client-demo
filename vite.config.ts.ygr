@@ -1,0 +1,82 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import electron from 'vite-plugin-electron';
+import renderer from 'vite-plugin-electron-renderer';
+import path from 'path';
+
+// Enable Electron only when explicitly requested
+const isElectron = process.env.VITE_ELECTRON === 'true';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    ...(isElectron ? [
+      electron([
+        {
+          // Main process entry
+          entry: 'electron/main.ts',
+          onstart(options) {
+            options.startup();
+          },
+          vite: {
+            build: {
+              outDir: 'dist-electron',
+              rollupOptions: {
+                external: ['electron'],
+              },
+            },
+          },
+        },
+        {
+          // Preload script
+          entry: 'electron/preload.ts',
+          onstart(options) {
+            // Notify the Renderer-Process to reload the page when the Preload-Scripts build is complete
+            options.reload();
+          },
+          vite: {
+            build: {
+              outDir: 'dist-electron',
+              rollupOptions: {
+                external: ['electron'],
+              },
+            },
+          },
+        },
+      ]),
+      renderer(),
+    ] : []),
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    strictPort: true,
+    allowedHosts: [
+      'insightvex.boxeexuat.info',
+      'insightvex-demo.boxverse.ai',
+      'localhost',
+      '10.74.53.15',
+      '127.0.0.1',
+    ],
+    hmr: false, // Completely disable HMR and WebSocket
+    watch: {
+      usePolling: false, // Disable file watching
+    },
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3001',
+        changeOrigin: true,
+      },
+    },
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: true,
+    emptyOutDir: true,
+  },
+});

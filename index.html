@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon-192x192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1890ff" />
+    <meta name="description" content="InsightVex - Enterprise AI Data Conversation Platform" />
+    <title>InsightVex - Natural Language. Instant Insights.</title>
+    <!-- Google Fonts: Inter (UI/Body), JetBrains Mono (Code/SQL), Noto Sans TC (WebChat v2) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // PR10 handoff: strip URL fragment from /auth/handoff routes as early
+      // as possible (before extensions / React chunks load) to minimise the
+      // window in which a leaked fragment is observable.
+      (function () {
+        try {
+          if (location.pathname === '/auth/handoff' && location.hash.indexOf('#token=') === 0) {
+            // Stash the token on a non-enumerable window property; the
+            // React component reads it from there instead of location.hash.
+            var token = location.hash.slice('#token='.length);
+            Object.defineProperty(window, '__pr10HandoffToken', {
+              value: token, configurable: true, enumerable: false, writable: false,
+            });
+            history.replaceState(null, '', location.pathname + location.search);
+          }
+        } catch (_) { /* no-op */ }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

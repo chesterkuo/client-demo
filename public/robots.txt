@@ -1,0 +1,10 @@
+# robots.txt for InsightVex
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://insightvex.com/sitemap.xml
